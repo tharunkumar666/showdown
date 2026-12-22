@@ -73,7 +73,7 @@ showdown.subParser('makehtml.blockquote', function (text, options, globals) {
       globals.blockquoteDepth--;
       bq = bq.replace(/(^|\n)/g, '$1  ');
       // These leading spaces screw with <pre> content, so we need to fix that:
-      bq = bq.replace(/(\s*<pre>[^\r]+?<\/pre>)/gm, function (wm, m1) {
+      bq = bq.replace(/(?<!\s)(\s*<pre>[^\r](?:[^<\r]|<(?!\/pre>))*<\/pre>)/gm, function (wm, m1) {
         return m1.replace(/^ {2}/mg, '');
       });
       attributes = captureStartEvent.attributes;
