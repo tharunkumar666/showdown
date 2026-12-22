@@ -235,7 +235,7 @@ showdown.subParser('makehtml.htmlBlock', function (text, options, globals) {
       let blockText = m1;
       blockText = blockText.replace(/\n\n/g, '\n');
       blockText = blockText.replace(/^\n/, '');
-      blockText = blockText.replace(/\n+$/g, '');
+      blockText = blockText.replace(/([^\n]|^)\n+$/, '$1');
       // standalone HR / processor-instruction is raw HTML -> `¨R` (late, entity-verbatim)
       return captureBlock(wholeMatch, hashR, true, hashR(blockText));
     }
