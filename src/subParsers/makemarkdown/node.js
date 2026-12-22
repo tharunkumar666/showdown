@@ -69,7 +69,9 @@ showdown.subParser('makeMarkdown.node', function (node, options, globals, spansO
           }
           // a block child terminates itself with a blank line; trim that trailing separator so
           // the wrapper's closing tag stays compact instead of dangling on its own line
-          inner = inner.replace(/\n+$/, '');
+          while (inner.endsWith('\n')) {
+            inner = inner.slice(0, -1);
+          }
           // derive the opening tag from outerHTML so attribute serialization is preserved
           // exactly (and is robust against ">" inside attribute values)
           let outer    = n.outerHTML,
