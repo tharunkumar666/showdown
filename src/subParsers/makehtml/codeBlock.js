@@ -50,7 +50,7 @@ showdown.subParser('makehtml.codeBlock', function (text, options, globals) {
       codeblock = showdown.helper.encodeCode(codeblock, options, globals);
       //codeblock = showdown.subParser('makehtml.detab')(codeblock, options, globals);
       codeblock = codeblock.replace(/^\n+/g, ''); // trim leading newlines
-      codeblock = codeblock.replace(/\n+$/g, ''); // trim trailing newlines
+      codeblock = codeblock.replace(/(^|[^\n])\n+$/, '$1'); // trim trailing newlines
       attributes = captureStartEvent.attributes;
 
       otp = '<pre><code>';
