@@ -320,7 +320,7 @@ function coerceOptionValue (key, rawVal, type, messenger) {
 
   if (type === 'number') {
     let num = Number(rawVal);
-    if (isNaN(num)) {
+    if (Number.isNaN(num)) {
       messenger.printWarning('WARNING: invalid number value \'' + rawVal + '\' for option \'' + key + '\', ignored');
       return undefined;
     }
