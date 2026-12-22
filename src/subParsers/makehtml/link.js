@@ -34,7 +34,7 @@
 // cmScanDestination stops at the first newline (CommonMark forbids newlines in destinations), so
 // the Showdown flavors scan the base64 body with this recognizer instead and strip the embedded
 // whitespace. Sticky + anchored at the scan cursor; a single greedy class is linear / ReDoS-safe.
-const reInlineBase64Dest = /<?(data:[^\s<>]+?\/[^\s<>]+?;base64,[A-Za-z\d+/=\n]+)>?/y;
+const reInlineBase64Dest = /<?(data:[^\s<>\/]+?\/[^\s<>]+?;base64,[A-Za-z\d+/=\n]+)>?/y;
 
 showdown.subParser('makehtml.inline.link', function (scan, options, globals) {
   'use strict';
