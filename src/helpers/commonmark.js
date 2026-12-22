@@ -78,7 +78,7 @@ showdown.helper.decodeCharacterReferences = function (str, escapeOutput) {
   return str.replace(/&([#0-9a-zA-Z]+);/g, function (wholeMatch, body) {
     let m;
     if ((m = /^#([0-9]{1,7})$/.exec(body))) {
-      return emit(fromCodePoint(parseInt(m[1], 10)));
+      return emit(fromCodePoint(Number.parseInt(m[1], 10)));
     }
     if ((m = /^#[xX]([0-9a-fA-F]{1,6})$/.exec(body))) {
       return emit(fromCodePoint(parseInt(m[1], 16)));
