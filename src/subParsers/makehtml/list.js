@@ -165,7 +165,7 @@ showdown.subParser('makehtml.list', function (text, options, globals) {
       type: type,
       bullet: type === 'ul' ? markerTxt : null,
       delim: type === 'ol' ? markerTxt.slice(-1) : null,
-      num: type === 'ol' ? parseInt(markerTxt, 10) : null,
+      num: type === 'ol' ? Number.parseInt(markerTxt, 10) : null,
       markerIndent: indent,
       markerWidth: k,
       contentIndent: contentIndent,
