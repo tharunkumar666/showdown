@@ -136,7 +136,7 @@ showdown.subParser('makehtml.list', function (text, options, globals) {
    *   firstContent:string}|null}
    */
   function matchMarker (line) {
-    let m = line.match(/^( {0,3})([-+*]|\d{1,9}[.)])( *)([\s\S]*)$/);
+    let m = line.match(/^( {0,3})([-+*]|\d{1,9}[.)])( *)(?=[^ ]|$)([\s\S]*)$/);
     if (!m) { return null; }
     let indent = m[1].length,
         markerTxt = m[2],
