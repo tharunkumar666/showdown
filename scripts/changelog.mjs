@@ -6,13 +6,16 @@
 //   - collapses internal blank-line runs to a single blank line (repo style: one blank after
 //     the version header), and
 //   - separates the new section from the existing content by exactly two blank lines.
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { root } from './concat.mjs';
 
 const file = path.join(root, 'CHANGELOG.md');
-const raw = execSync('npx conventional-changelog -p angular', { encoding: 'utf8', cwd: root }).trim();
+const raw = execFileSync(process.execPath, [
+  path.join(root, 'node_modules', 'conventional-changelog', 'dist', 'cli', 'index.js'),
+  '-p', 'angular'
+], { encoding: 'utf8', cwd: root }).trim();
 
 if (!raw) {
   console.log('changelog: no unreleased commits — nothing to add');
