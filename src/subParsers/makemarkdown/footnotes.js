@@ -84,7 +84,7 @@ showdown.subParser('makeMarkdown.footnotes', function (node, options, globals) {
         body += showdown.subParser('makeMarkdown.node')(li.childNodes[c], options, globals);
       }
       body = body
-        .replace(/[ \t]+$/gm, '') // trailing space left by a removed backref
+        .replace(/(^|[^ \t])[ \t]+$/gm, '$1') // trailing space left by a removed backref
         .replace(/\n+$/, '');
 
       // `[^label]: ` on the first line; continuation lines indented by 4 spaces
