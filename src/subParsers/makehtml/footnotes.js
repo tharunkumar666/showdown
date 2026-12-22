@@ -281,7 +281,7 @@ showdown.subParser('makehtml.footnotes', function (text, options, globals, phase
     // the full block pipeline (indented-code framing, fenced code, block quotes,
     // paragraphs) and leaves no hash placeholders behind, which matters because the
     // section is appended after the main paragraphs pass.
-    return globals.converter.makeHtml(body).replace(/\n+$/, '');
+    return globals.converter.makeHtml(body).replace(/([^\n]|^)\n+$/, '$1');
   }
 
   function buildBackrefs (ref) {
