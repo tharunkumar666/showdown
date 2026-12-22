@@ -303,8 +303,10 @@ showdown.helper.repeat = function (str, count) {
  */
 showdown.helper.padEnd = function padEnd (str, targetLength, padString) {
   'use strict';
-  // eslint-disable-next-line @stylistic/space-infix-ops
-  targetLength = targetLength>>0; //floor if number or convert non-number to 0;
+  targetLength = (Math.trunc(targetLength) % 4294967296 + 4294967296) % 4294967296 || 0;
+  if (targetLength >= 2147483648) {
+    targetLength -= 4294967296;
+  }
   padString = String(padString || ' ');
   if (str.length > targetLength) {
     return String(str);
