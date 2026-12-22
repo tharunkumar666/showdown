@@ -335,7 +335,7 @@ showdown.subParser('makehtml.htmlBlock', function (text, options, globals) {
     // a fenced-code opener (mirrors githubCodeBlock: an info string carries no backtick,
     // tilde or tab). A fenced code block takes precedence over an HTML block start, so its
     // interior lines must not be scanned for HTML block starts.
-    let fenceOpen = /^ {0,3}(```+|~~~+) *[^`~\t]*$/;
+    let fenceOpen = /^ {0,3}(```+|~~~+) ?[^`~\t]*$/;
 
     let lines = str.split('\n'),
         out = [],
