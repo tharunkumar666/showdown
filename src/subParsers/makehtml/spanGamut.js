@@ -458,7 +458,7 @@ showdown.subParser('makehtml.spanGamut', function (text, options, globals) {
   //    scan recognizer appends a bare URL run verbatim (with a literal `&`), and when nakedUrl.linkify
   //    declines to link it that `&` must be encoded to `&amp;` here (this also covers bare `&`/`<`/`>`
   //    in listener output).
-  text = encodeAmpsAndAngles(text, options, globals);
+  text = encodeAmpsAndAngles(text);
 
   // 3. hardLineBreaks (trailing pass) — live and fixture-exercised. The in-scan hardBreak handler only
   //    emits `<br />` for `  \n` / `\\\n`; the GFM `simpleLineBreaks` option turns every remaining soft
