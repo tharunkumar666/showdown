@@ -85,7 +85,7 @@ showdown.subParser('makehtml.inline.hardBreak', function (scan, options, globals
   // hard line break: two+ trailing spaces or a backslash before the newline.
   // The <br /> is hashed so the later encodeAmpsAndAngles pass leaves it intact.
   let n = stack.tail;
-  if (n && n.type === 'text' && !n.raw && / {2,}$/.test(n.literal)) {
+  if (n && n.type === 'text' && !n.raw && / {2}$/.test(n.literal)) {
     n.literal = n.literal.replace(/ +$/, '');
     scan.appendRaw(scan.hashSpan('<br />') + '\n');
   } else if (n && n.type === 'text' && !n.raw && /\\$/.test(n.literal)) {
