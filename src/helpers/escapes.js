@@ -50,7 +50,7 @@ showdown.helper.escapePlaceholder = function (chr) {
  */
 showdown.helper.unescapePlaceholders = function (text, transform) {
   return text.replace(/¨E(\d+)E/g, function (wholeMatch, code) {
-    let chr = String.fromCharCode(parseInt(code, 10));
+    let chr = String.fromCharCode(Number.parseInt(code, 10));
     return transform ? transform(chr) : chr;
   });
 };
