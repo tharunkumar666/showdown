@@ -256,7 +256,7 @@ showdown.subParser('makehtml.htmlBlock', function (text, options, globals) {
           out = [],
           i = 0;
       while (i < lines.length) {
-        let m = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(lines[i]);
+        let m = /^ {0,3}(?=(`{3,}|~{3,}))\1(.*)$/.exec(lines[i]);
         if (m && !(m[1].charAt(0) === '`' && m[2].indexOf('`') !== -1)) {
           let ch = m[1].charAt(0),
               closeRe = new RegExp('^ {0,3}[' + ch + ']{' + m[1].length + ',}[ \\t]*$'),
