@@ -427,7 +427,7 @@ showdown.subParser('makehtml.list', function (text, options, globals) {
       globals.listDepth = (globals.listDepth || 0) + 1;
       str = showdown.subParser('makehtml.blockGamut')(str, options, globals);
       globals.listDepth--;
-      str = str.replace(/^\n+/, '').replace(/\n+$/, '');
+      str = str.replace(/^\n+/, '').replace(/([^\n])\n+$/, '$1');
 
       let grafs = str.split(/\n{2,}/g),
           out = [];
