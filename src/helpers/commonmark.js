@@ -81,7 +81,7 @@ showdown.helper.decodeCharacterReferences = function (str, escapeOutput) {
       return emit(fromCodePoint(parseInt(m[1], 10)));
     }
     if ((m = /^#[xX]([0-9a-fA-F]{1,6})$/.exec(body))) {
-      return emit(fromCodePoint(parseInt(m[1], 16)));
+      return emit(fromCodePoint(Number.parseInt(m[1], 16)));
     }
     if (/^[a-zA-Z][a-zA-Z0-9]*$/.test(body) && Object.prototype.hasOwnProperty.call(entities, body)) {
       return emit(entities[body]);
