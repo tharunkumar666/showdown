@@ -72,7 +72,7 @@ showdown.helper.hashHTMLBlocks = function (text, options, globals) {
     blockText = blockText.replace(/^\n/, '');
 
     // strip trailing blank lines
-    blockText = blockText.replace(/\n+$/g, '');
+    blockText = blockText.replace(/(^|[^\n])\n+$/, '$1');
 
     // Replace the element text with a marker ("¨KxK" where x is its key)
     blockText = '\n\n¨K' + (globals.gHtmlBlocks.push(blockText) - 1) + 'K\n\n';
